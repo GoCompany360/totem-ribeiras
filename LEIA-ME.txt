@@ -1,0 +1,20 @@
+Ribeiras · Visita interativa
+
+Como abrir:
+1. Descompacte a pasta inteira (não abra o index.html de dentro do .zip).
+2. Dê dois cliques em index.html — abre no navegador (Chrome ou Edge recomendados).
+3. Para o totem: pressione F11 para tela cheia.
+
+Funciona sem internet, exceto a fonte do texto (usa uma parecida se estiver offline)
+e a foto de satélite já vem dentro da pasta.
+Não mude os nomes nem tire arquivos das pastas img, video e lib.
+
+Cadastro dos visitantes:
+- Antes da visita, a pessoa informa nome completo, telefone e cidade e autoriza o contato.
+- Cada cadastro vai na hora para a planilha "Ribeiras - Cadastros da visita interativa",
+  na pasta Ribeiras do Drive da GoCompany. No fim da visita, a mesma linha recebe os
+  pontos visitados e os lotes vistos.
+- O totem precisa de internet para enviar. Sem internet, os cadastros ficam guardados
+  no computador e são enviados sozinhos quando a conexão voltar.
+- Cópia de segurança: na tela inicial, segure o logo RIBEIRAS por 3 segundos. Ali aparece
+  quantos cadastros faltam enviar e dá para baixar a planilha local (abre no Excel).
