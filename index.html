@@ -50,14 +50,17 @@ img{display:block}
 body.s-attract .rail,body.s-intro .rail{display:none}
 
 /* espera */
-#attract .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 30s ease-in-out infinite alternate}
+#attract .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:kb 30s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,1%)}}
-#attract .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,27,44,.35) 0%,rgba(13,27,44,0) 30%,rgba(13,27,44,.15) 55%,rgba(13,27,44,.92) 100%)}
+#attract .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,27,44,.6) 0%,rgba(13,27,44,0) 22%,rgba(13,27,44,0) 34%,rgba(13,27,44,.88) 72%)}
 #attract .logo{left:72px;top:56px;height:52px}
 #attract .copy{position:absolute;left:72px;right:72px;bottom:72px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 #attract .tag{max-width:640px;margin-top:22px;color:var(--sand);font-size:24px}
 #attract .eb{margin-bottom:26px}
-#attract .ctas .btn{width:420px}
+#attract .ctas .btn.ini{width:204px;height:48px;padding:0 24px;font-size:17px}
+#attract .tag{max-width:44ch;line-height:1.8;font-size:18px}
+.mw{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}.mw>span{display:inline-block;animation:mwi 1.1s var(--ease) both}.mw:nth-child(2)>span{animation-delay:.12s}.mw:nth-child(3)>span{animation-delay:.24s}
+@keyframes mwi{from{transform:translateY(105%)}to{transform:none}}
 .pulse{position:relative}
 .pulse::after{content:"";position:absolute;inset:-8px;border-radius:999px;border:2px solid rgba(var(--sand-rgb),.5);animation:pl 2.4s ease-out infinite}
 @keyframes pl{from{opacity:.9;transform:scale(.96)}to{opacity:0;transform:scale(1.12)}}
@@ -313,22 +316,22 @@ body.s-cad .rail{display:none}
 
 <!-- 1 ESPERA -->
 <section class="scr on" id="attract">
-  <img class="bg" src="img/totem-abertura.webp" alt="O barco chega ao trapiche do Ribeiras ao entardecer">
+  <img class="bg" src="img/TOR_09_Voo_Lazer.jpg" alt="Vista aérea do Ribeiras ao entardecer, com o Rio Mampituba e Torres ao fundo">
   <div class="veil"></div>
   <img class="logo" src="img/logo-sand.png" alt="Ribeiras Torres RS">
   <div class="copy">
     <div>
       <div class="eb">Às margens do Mampituba, a vida ganha um novo movimento</div>
-      <h1 class="display">Percorra o Ribeiras.</h1>
+      <h1 class="display"><span class="mw"><span>Percorra</span></span> <span class="mw"><span>o</span></span> <span class="mw"><span>Ribeiras.</span></span></h1>
       <p class="small tag">Os clubes, os canais, a região e o lugar para a sua casa. No seu ritmo, com um toque.</p>
     </div>
-    <div class="ctas"><button type="button" class="btn p lg pulse" data-go="cad">Iniciar</button></div>
+    <div class="ctas"><button type="button" class="btn p ini" data-go="cad">Iniciar</button></div>
   </div>
 </section>
 
 <!-- 1b CADASTRO -->
 <section class="scr" id="cad">
-  <img class="bg" src="img/TOR_04_Clube_Social_EF.jpg" alt="">
+  <img class="bg" src="img/TOR_32_Clube_Social_Lateral_EF.jpg" alt="">
   <div class="veil"></div>
   <img class="logo" src="img/logo-sand.png" alt="Ribeiras Torres RS">
   <form class="cadbox" id="cadf" autocomplete="off" novalidate>
@@ -491,7 +494,7 @@ const CH=[
  {id:'beach',verb:'Jogar',t:'Clube Beach Tennis',x:23.5,y:46.82,h:90,
   p:'Areia sob a grande cobertura e ao sol. Entre uma partida e outra, o gourmet abre para as quadras.',
   prog:['2 quadras cobertas','3 quadras descobertas','Espaço gourmet'],
-  img:[['TOR_06_Quadras_Beach_Externas_EF.jpg','Clube Beach Tennis'],['TOR_14_Quadras_Cobertas_P2.webp','Quadras cobertas'],['TOR_13_Gourmet_Beach_P2.webp','Espaço gourmet']],plan:'TOR_PB_06_Ampliacao_Clube_Beach_Tenis_P1.webp'},
+  img:[['TOR_06_Quadras_Beach_Externas_EF.jpg','Clube Beach Tennis'],['TOR_14_Quadras_Cobertas_P2_v3.webp','Quadras cobertas'],['TOR_13_Gourmet_Beach_P2.webp','Espaço gourmet']],plan:'TOR_PB_06_Ampliacao_Clube_Beach_Tenis_P1.webp'},
  {id:'social',verb:'Encontrar',t:'Clube Social',x:29,y:52.59,h:46,
   p:'O centro da vida no Ribeiras. Do deck parte o catamarã; em volta dele, a família inteira encontra o seu lugar.',
   prog:['Piscinas adulto e infantil','Restaurante e bar','Kids e teens','Deck e catamarã'],
@@ -697,7 +700,7 @@ function lotesEnter(){
 addEventListener('message',e=>{const d=e.data;if(d&&d.ribeiras==='lote'&&d.id){const i=lotsSeen.indexOf(d.id);if(i>=0)lotsSeen.splice(i,1);lotsSeen.push(d.id);if(lotsSeen.length>12)lotsSeen.shift();}if(d&&d.ribeiras==='touch')poke();});
 
 /* ---------- fim ---------- */
-const QRURL="https://claude.ai/artifact/5j7dFuepJkJGcfLT4DhT5y";
+const QRURL="https://gocompany360.github.io/totem-ribeiras/";
 function fimEnter(){
   saveVisit();const pn=lead&&lead.nome?lead.nome.split(' ')[0]:'';$('#fim .h1').innerHTML=pn?'Leve o Ribeiras<br>com você, '+esc(pn)+'.':'Leve o Ribeiras<br>com você.';
   const n=TOUR.filter(t=>visited.has(t)).length;$('#vcount').textContent=n+' de '+TOUR.length+' pontos';
@@ -774,6 +777,10 @@ $('#admcsv').onclick=()=>{const a=loadL();if(!a.length){toast('Nenhum cadastro p
   const csv='\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   const l=document.createElement('a');l.href=u;l.download='ribeiras-cadastros-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove();},1000);};
 $('#admclr').onclick=()=>{if($('#admclr').dataset.c){saveL([]);$('#admclr').textContent='Apagar cadastros';delete $('#admclr').dataset.c;openAdm();toast('Cadastros apagados');}else{$('#admclr').dataset.c=1;$('#admclr').textContent='Tocar de novo para apagar';setTimeout(()=>{$('#admclr').textContent='Apagar cadastros';delete $('#admclr').dataset.c;},4000);}};
+/* tela cheia no primeiro toque em tablet/totem de toque (no computador use F11) */
+(function(){const de=document.documentElement,req=de.requestFullscreen||de.webkitRequestFullscreen;if(!req||!matchMedia('(pointer: coarse)').matches)return;
+  const isF=()=>document.fullscreenElement||document.webkitFullscreenElement;const go=()=>{if(isF())return;try{const p=req.call(de,{navigationUI:'hide'});if(p&&p.then)p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{});}catch(e){}};
+  document.addEventListener('click',go,true);document.addEventListener('touchend',go,true);})();
 window.__rib={go,goStep,show,setTab};
 })();
 </script>
